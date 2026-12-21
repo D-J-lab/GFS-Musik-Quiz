@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jazz Hör-Quiz</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #141218;
+      color: #f5f2eb;
+      margin: 0;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 8px; }
+    .sub { color: #cfc8bc; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #221e29;
+      border: 1px solid #3c3548;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .time {
+      color: #f3c677;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .song-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, a.btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: #f3c677;
+      color: #141218;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    button.sec, a.btn.sec {
+      background: #373142;
+      color: #f5f2eb;
+    }
+    button.playing {
+      background: #e05a47;
+      color: #ffffff;
+    }
+    .player-wrap {
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 8px;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .player-wrap.active {
+      height: 150px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .answer {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #3c3548;
+      color: #e8e2d5;
+      line-height: 1.4;
+    }
+    .card.open .answer { display: block; }
+    .bar {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .transition {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #2a2433;
+      border-left: 4px solid #f3c677;
+      line-height: 1.5;
+    }
+    .transition.show { display: block; }
+    .hint {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #9e9689;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hör-Quiz: Jazz oder kein Jazz?</h1>
+  <p class="sub">Ab 0:00 anspielen (stoppt automatisch) und tippen, dann die Karte aufdecken. Fachbegriffe kommen erst danach.</p>
+
+  <div class="grid">
+    <div class="card" data-video="vmDDOFXSgAs" data-end="35">
+      <div>
+        <div class="time">1 · bis ~35 s</div>
+        <div class="song-title">Take Five – Dave Brubeck</div>
+        <div class="controls">
+          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="sec" onclick="toggle(this)">Auflösen</button>
+        </div>
+        <div class="player-wrap"><div class="yt-slot" id="yt-0"></div></div>
+      </div>
+      <div class="answer">
+        <strong>Dave Brubeck – Take Five</strong><br>
+        Jazz – freies Zusammenspiel, ungewohnter Puls.<br>
+        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+      </div>
+    </div>
+
+    <div class="card" data-video="JwBjhBL9G6U" data-end="35">
+      <div>
+        <div class="time">2 · bis ~35 s</div>
+        <div class="song-title">Cantaloop – Us3</div>
+        <div class="controls">
+          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="sec" onclick="toggle(this)">Auflösen</button>
+        </div>
+        <div class="player-wrap"><div class="yt-slot" id="yt-1"></div></div>
+      </div>
+      <div class="answer">
+        <strong>Us3 – Cantaloop</strong><br>
+        Kein Jazz – Jazz-Sample, aber fester Hip-Hop-Beat.<br>
+        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+      </div>
+    </div>
+
+    <div class="card" data-video="ylXk1LBvIqU" data-end="35">
+      <div>
+        <div class="time">3 · bis ~35 s</div>
+        <div class="song-title">So What – Miles Davis</div>
+        <div class="controls">
+          <button class="play-btn" disabled onclick="togglePlay(this)">▶ Abspielen</button>
+          <button class="sec" onclick="toggle(this)">Auflösen</button>
+        </div>
+        <div class="player-wrap"><div class="yt-slot" id="yt-2"></div></div>
+      </div>
+      <div class="answer">
+        <strong>Miles Davis – So What</strong><br>
+        Jazz – wirkt wie ein spontanes Gespräch.<br>
+        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+      </div>
+    </div>
+
+    <div class="card" data-video="Gs069dndIYk" data-end="25">
+      <div>
+        <div class="time">4 · bis ~25 s</div>
+        <div class="song-title">September – Earth, Wind &amp; Fire</div>
+        <div class="controls">
+          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="sec" onclick="toggle(this)">Auflösen</button>
+        </div>
+        <div class="player-wrap"><div class="yt-slot" id="yt-3"></div></div>
+      </div>
+      <div class="answer">
+        <strong>Earth, Wind &amp; Fire – September</strong><br>
+        Kein Jazz – Bläser, aber festes Pop-/Funk-Muster.<br>
+        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <button onclick="setAll(true)">Alle auflösen</button>
+    <button class="sec" onclick="resetQuiz()">Zurücksetzen</button>
+    <button class="sec" onclick="document.getElementById('tr').classList.toggle('show')">Überleitung zeigen</button>
+  </div>
+
+  <div id="tr" class="transition">
+    „Warum sich Take Five und So What so frei und beweglich anfühlen – also was Improvisation und Swing bedeuten –, schauen wir uns jetzt an.“
+  </div>
+
+  <p class="hint">
+    Hinweis: Kurz warten, bis aus „Lädt…“ der Button „▶ Abspielen“ wird – dann startet der Ton mit einem Klick. Bei lokalem Öffnen (file://) verlangt YouTube teilweise einen lokalen Webserver (z. B. VS Code Live Server).
+  </p>
+
+  <script>
+    const ytHost = ['www', 'youtube', 'com'].join('.');
+    const embedHost = ['www', 'youtube-nocookie', 'com'].join('.');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const players = [];
+    let progressTimer = null;
+    let activeIndex = -1;
+
+    cards.forEach(card => {
+      const id = card.dataset.video;
+      card.querySelector('.yt-link').href = ['https:', '', ytHost, 'watch?v=' + id].join('/');
+    });
+
+    const apiScript = document.createElement('script');
+    apiScript.src = ['https:', '', ytHost, 'iframe_api'].join('/');
+    document.head.appendChild(apiScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      cards.forEach((card, i) => {
+        const videoId = card.dataset.video;
+        const btn = card.querySelector('.play-btn');
+        players[i] = new YT.Player('yt-' + i, {
+          width: '100%',
+          height: '150',
+          host: ['https:', '', embedHost].join('/'),
+          videoId: videoId,
+          playerVars: {
+            playsinline: 1,
+            rel: 0,
+            start: 0
+          },
+          events: {
+            onReady: () => {
+              btn.disabled = false;
+              btn.textContent = '▶ Abspielen';
+            },
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.ENDED && activeIndex === i) {
+                stopAllAudio();
+              }
+            }
+          }
+        });
+      });
+    };
+
+    function stopAllAudio() {
+      clearInterval(progressTimer);
+      activeIndex = -1;
+      cards.forEach((card, i) => {
+        const p = players[i];
+        if (p && typeof p.pauseVideo === 'function') {
+          p.pauseVideo();
+        }
+        card.querySelector('.player-wrap').classList.remove('active');
+        const btn = card.querySelector('.play-btn');
+        if (!btn.disabled) {
+          btn.textContent = '▶ Abspielen';
+        }
+        btn.classList.remove('playing');
+      });
+    }
+
+    function togglePlay(btn) {
+      const card = btn.closest('.card');
+      const index = cards.indexOf(card);
+      const player = players[index];
+      const isPlaying = btn.classList.contains('playing');
+
+      stopAllAudio();
+      if (isPlaying || !player || typeof player.playVideo !== 'function') return;
+
+      const endSec = parseInt(card.dataset.end, 10);
+      activeIndex = index;
+      btn.textContent = '⏹ Stopp';
+      btn.classList.add('playing');
+      card.querySelector('.player-wrap').classList.add('active');
+
+      player.seekTo(0, true);
+      player.unMute();
+      player.playVideo();
+
+      progressTimer = setInterval(() => {
+        if (activeIndex !== index) return;
+        const current = player.getCurrentTime();
+        if (current >= endSec) {
+          stopAllAudio();
+        }
+      }, 250);
+    }
+
+    function toggle(btn) {
+      btn.closest('.card').classList.toggle('open');
+    }
+
+    function setAll(open) {
+      cards.forEach(c => c.classList.toggle('open', open));
+    }
+
+    function resetQuiz() {
+      stopAllAudio();
+      setAll(false);
+    }
+  </script>
+</body>
+</html>
