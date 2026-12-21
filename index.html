@@ -28,7 +28,7 @@
   <p class="sub">Ab 0:00 anspielen (stoppt automatisch) und tippen, dann die Karte aufdecken. Fachbegriffe kommen erst danach.</p>
 
   <div class="grid">
-    <div class="card" data-stamp="13-37" data-end="35">
+    <div class="card" data-stamp="13-37-26_1" data-end="35">
       <div class="time">1 · bis ~35 s</div>
       <div class="title">Take Five – Dave Brubeck</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
@@ -36,7 +36,7 @@
       <div class="answer"><strong>Dave Brubeck – Take Five</strong><br>Jazz – freies Zusammenspiel, ungewohnter Puls.</div>
     </div>
 
-    <div class="card" data-stamp="13-39" data-end="35">
+    <div class="card" data-stamp="13-39-45_1" data-end="35">
       <div class="time">2 · bis ~35 s</div>
       <div class="title">Cantaloop – Us3</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
@@ -44,7 +44,7 @@
       <div class="answer"><strong>Us3 – Cantaloop</strong><br>Kein Jazz – Jazz-Sample, aber fester Hip-Hop-Beat.</div>
     </div>
 
-    <div class="card" data-stamp="13-42" data-end="35">
+    <div class="card" data-stamp="13-42-36_1" data-end="35">
       <div class="time">3 · bis ~35 s</div>
       <div class="title">So What – Miles Davis</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
@@ -52,7 +52,7 @@
       <div class="answer"><strong>Miles Davis – So What</strong><br>Jazz – wirkt wie ein spontanes Gespräch.</div>
     </div>
 
-    <div class="card" data-stamp="13-41" data-end="25">
+    <div class="card" data-stamp="13-41-34_1" data-end="25">
       <div class="time">4 · bis ~25 s</div>
       <div class="title">September – Earth, Wind &amp; Fire</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
@@ -74,23 +74,42 @@
     const audio = new Audio();
     audio.setAttribute('playsinline', '');
     const info = document.getElementById('info');
-    const cards = Array.from(document.querySelectorAll('.card'));
     let activeCard = null;
+    let queue = [];
 
-    fetch('https://github.com')
-      .then(r => r.json())
-      .then(items => {
-        if (!Array.isArray(items)) return;
-        cards.forEach(card => {
-          const match = items.find(f => f.name && f.name.includes(card.dataset.stamp));
-          if (match) card.dataset.src = encodeURIComponent(match.name);
-        });
-      })
-      .catch(() => {});
+    function buildCandidates(stamp) {
+      const seps = [' ', '_'];
+      const exts = ['.mp3', '.m4a', '.MP3', '.M4A'];
+      const list = [];
+      for (const sep of seps) {
+        for (const ext of exts) {
+          list.push(encodeURIComponent('ScreenRecording_12-21-2026' + sep + stamp + ext));
+        }
+      }
+      return list;
+    }
+
+    function playNextCandidate(card) {
+      if (activeCard !== card) return;
+      if (queue.length === 0) {
+        info.textContent = 'Keine passende Datei für ' + card.dataset.stamp + ' gefunden.';
+        stopAll();
+        return;
+      }
+      const nextUrl = queue.shift();
+      audio.src = nextUrl;
+      audio.play().then(() => {
+        card.dataset.resolved = nextUrl;
+        info.textContent = '';
+      }).catch(() => {
+        playNextCandidate(card);
+      });
+    }
 
     function stopAll() {
       audio.pause();
       activeCard = null;
+      queue = [];
       document.querySelectorAll('.play').forEach(b => {
         b.textContent = '▶ Abspielen';
         b.classList.remove('playing');
@@ -102,19 +121,14 @@
       const same = activeCard === card;
       stopAll();
       if (same) return;
-      if (!card.dataset.src) {
-        info.textContent = 'Audiodatei wird noch geladen – bitte kurz erneut tippen.';
-        return;
-      }
       activeCard = card;
       btn.textContent = '⏹ Stopp';
       btn.classList.add('playing');
       info.textContent = '';
-      audio.src = card.dataset.src;
-      audio.play().catch(err => {
-        info.textContent = 'Fehler beim Abspielen: ' + err.name;
-        stopAll();
-      });
+      queue = card.dataset.resolved
+        ? [card.dataset.resolved]
+        : buildCandidates(card.dataset.stamp);
+      playNextCandidate(card);
     }
 
     audio.ontimeupdate = () => {
@@ -123,7 +137,7 @@
     audio.onended = stopAll;
 
     function setAll(open) {
-      cards.forEach(c => c.classList.toggle('open', open));
+      document.querySelectorAll('.card').forEach(c => c.classList.toggle('open', open));
     }
   </script>
 </body>
