@@ -44,7 +44,7 @@
       gap: 8px;
       align-items: center;
     }
-    button, a.btn {
+    button, label.pick-btn {
       display: inline-block;
       padding: 8px 14px;
       border-radius: 8px;
@@ -53,35 +53,37 @@
       color: #141218;
       font-weight: 600;
       font-size: 0.95rem;
-      text-decoration: none;
       cursor: pointer;
     }
-    button:disabled {
-      opacity: 0.55;
-      cursor: wait;
-    }
-    button.sec, a.btn.sec {
+    button.sec, label.pick-btn {
       background: #373142;
       color: #f5f2eb;
+    }
+    label.pick-btn {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      padding: 6px 10px;
     }
     button.playing {
       background: #e05a47;
       color: #ffffff;
     }
-    /* Klicks auf den Player werden blockiert, damit kein Werbe-Tab aufgeht */
-    .player-wrap {
-      margin-top: 12px;
-      overflow: hidden;
-      border-radius: 8px;
-      height: 0;
-      opacity: 0;
-      pointer-events: none;
+    audio.native-player {
+      width: 100%;
+      height: 36px;
+      margin-top: 10px;
     }
-    .player-wrap.active {
-      height: 150px;
-      opacity: 1;
-      pointer-events: none;
+    .file-input {
+      display: none;
     }
+    .status {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #9e9689;
+      word-break: break-all;
+    }
+    .status.ok { color: #9ce0a8; }
+    .status.err { color: #ff9c8e; }
     .answer {
       display: none;
       margin-top: 14px;
@@ -107,11 +109,6 @@
       line-height: 1.5;
     }
     .transition.show { display: block; }
-    .hint {
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: #9e9689;
-    }
   </style>
 </head>
 <body>
@@ -120,71 +117,87 @@
   <p class="sub">Ab 0:00 anspielen (stoppt automatisch) und tippen, dann die Karte aufdecken. Fachbegriffe kommen erst danach.</p>
 
   <div class="grid">
-    <div class="card" data-video="vmDDOFXSgAs" data-end="35">
+    <div class="card" data-slot="slot-1" data-end="35">
       <div>
         <div class="time">1 · bis ~35 s</div>
         <div class="song-title">Take Five – Dave Brubeck</div>
         <div class="controls">
-          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="play-btn" onclick="togglePlay(this)">▶ Abspielen</button>
           <button class="sec" onclick="toggle(this)">Auflösen</button>
         </div>
-        <div class="player-wrap"><div class="yt-slot" id="yt-0"></div></div>
+        <audio class="native-player" controls preload="metadata" src="1.mp3"></audio>
+        <label class="pick-btn">
+          Datei wählen
+          <input class="file-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="pickFile(this)" />
+        </label>
+        <div class="status">Noch keine Datei gespeichert</div>
       </div>
       <div class="answer">
         <strong>Dave Brubeck – Take Five</strong><br>
-        Jazz – freies Zusammenspiel, ungewohnter Puls.<br>
-        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+        Jazz – freies Zusammenspiel, ungewohnter Puls.
       </div>
     </div>
 
-    <div class="card" data-video="JwBjhBL9G6U" data-end="35">
+    <div class="card" data-slot="slot-2" data-end="35">
       <div>
         <div class="time">2 · bis ~35 s</div>
         <div class="song-title">Cantaloop – Us3</div>
         <div class="controls">
-          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="play-btn" onclick="togglePlay(this)">▶ Abspielen</button>
           <button class="sec" onclick="toggle(this)">Auflösen</button>
         </div>
-        <div class="player-wrap"><div class="yt-slot" id="yt-1"></div></div>
+        <audio class="native-player" controls preload="metadata" src="2.mp3"></audio>
+        <label class="pick-btn">
+          Datei wählen
+          <input class="file-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="pickFile(this)" />
+        </label>
+        <div class="status">Noch keine Datei gespeichert</div>
       </div>
       <div class="answer">
         <strong>Us3 – Cantaloop</strong><br>
-        Kein Jazz – Jazz-Sample, aber fester Hip-Hop-Beat.<br>
-        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+        Kein Jazz – Jazz-Sample, aber fester Hip-Hop-Beat.
       </div>
     </div>
 
-    <div class="card" data-video="ylXk1LBvIqU" data-end="35">
+    <div class="card" data-slot="slot-3" data-end="35">
       <div>
         <div class="time">3 · bis ~35 s</div>
         <div class="song-title">So What – Miles Davis</div>
         <div class="controls">
-          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="play-btn" onclick="togglePlay(this)">▶ Abspielen</button>
           <button class="sec" onclick="toggle(this)">Auflösen</button>
         </div>
-        <div class="player-wrap"><div class="yt-slot" id="yt-2"></div></div>
+        <audio class="native-player" controls preload="metadata" src="4.mp3"></audio>
+        <label class="pick-btn">
+          Datei wählen
+          <input class="file-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="pickFile(this)" />
+        </label>
+        <div class="status">Noch keine Datei gespeichert</div>
       </div>
       <div class="answer">
         <strong>Miles Davis – So What</strong><br>
-        Jazz – wirkt wie ein spontanes Gespräch.<br>
-        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+        Jazz – wirkt wie ein spontanes Gespräch.
       </div>
     </div>
 
-    <div class="card" data-video="Gs069dndIYk" data-end="25">
+    <div class="card" data-slot="slot-4" data-end="25">
       <div>
         <div class="time">4 · bis ~25 s</div>
         <div class="song-title">September – Earth, Wind &amp; Fire</div>
         <div class="controls">
-          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
+          <button class="play-btn" onclick="togglePlay(this)">▶ Abspielen</button>
           <button class="sec" onclick="toggle(this)">Auflösen</button>
         </div>
-        <div class="player-wrap"><div class="yt-slot" id="yt-3"></div></div>
+        <audio class="native-player" controls preload="metadata" src="3.mp3"></audio>
+        <label class="pick-btn">
+          Datei wählen
+          <input class="file-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="pickFile(this)" />
+        </label>
+        <div class="status">Noch keine Datei gespeichert</div>
       </div>
       <div class="answer">
         <strong>Earth, Wind &amp; Fire – September</strong><br>
-        Kein Jazz – Bläser, aber festes Pop-/Funk-Muster.<br>
-        <a class="btn sec yt-link" style="margin-top:8px; font-size:0.8rem;" target="_blank" rel="noopener">Auf YouTube öffnen</a>
+        Kein Jazz – Bläser, aber festes Pop-/Funk-Muster.
       </div>
     </div>
   </div>
@@ -199,113 +212,103 @@
     „Warum sich Take Five und So What so frei und beweglich anfühlen – also was Improvisation und Swing bedeuten –, schauen wir uns jetzt an.“
   </div>
 
-  <p class="hint">
-    Hinweis: Der Player ist gegen versehentliche Klicks gesperrt – gestartet und gestoppt wird nur über den Button. Wenn YouTube selbst vor dem Song einen Werbeclip einspielt, lässt sich das nur mit eigenen MP3-Dateien im selben Ordner komplett vermeiden.
-  </p>
-
   <script>
-    const ytHost = ['www', 'youtube', 'com'].join('.');
-    const embedHost = ['www', 'youtube-nocookie', 'com'].join('.');
+    const DB_NAME = 'jazz-hoer-quiz-audio';
+    const STORE_NAME = 'tracks';
     const cards = Array.from(document.querySelectorAll('.card'));
-    const players = [];
-    let progressTimer = null;
-    let activeIndex = -1;
 
-    cards.forEach(card => {
-      const id = card.dataset.video;
-      card.querySelector('.yt-link').href = ['https:', '', ytHost, 'watch?v=' + id].join('/');
-    });
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          req.result.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
 
-    const apiScript = document.createElement('script');
-    apiScript.src = ['https:', '', ytHost, 'iframe_api'].join('/');
-    document.head.appendChild(apiScript);
+    async function saveTrack(slot, file) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({ name: file.name, blob: file }, slot);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
 
-    window.onYouTubeIframeAPIReady = function () {
-      cards.forEach((card, i) => {
-        const videoId = card.dataset.video;
-        const btn = card.querySelector('.play-btn');
-        players[i] = new YT.Player('yt-' + i, {
-          width: '100%',
-          height: '150',
-          host: ['https:', '', embedHost].join('/'),
-          videoId: videoId,
-          playerVars: {
-            playsinline: 1,
-            rel: 0,
-            start: 0
-          },
-          events: {
-            onReady: () => {
-              btn.disabled = false;
-              btn.textContent = '▶ Abspielen';
-            },
-            onStateChange: (event) => {
-              if (event.data === YT.PlayerState.ENDED && activeIndex === i) {
-                stopAllAudio();
-              }
-            }
+    async function loadTrack(slot) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(slot);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function applyTrackToCard(card, blob, name, labelPrefix) {
+      const player = card.querySelector('audio');
+      if (card.dataset.blobUrl) {
+        URL.revokeObjectURL(card.dataset.blobUrl);
+      }
+      const url = URL.createObjectURL(blob);
+      card.dataset.blobUrl = url;
+      player.src = url;
+      player.load();
+      const status = card.querySelector('.status');
+      status.textContent = labelPrefix + ': ' + name;
+      status.className = 'status ok';
+    }
+
+    cards.forEach(async (card) => {
+      const player = card.querySelector('audio');
+      const btn = card.querySelector('.play-btn');
+      const endSec = parseFloat(card.dataset.end);
+
+      player.addEventListener('timeupdate', () => {
+        if (player.currentTime >= endSec) {
+          player.pause();
+          player.currentTime = 0;
+        }
+      });
+
+      player.addEventListener('play', () => {
+        cards.forEach(other => {
+          if (other !== card) {
+            other.querySelector('audio').pause();
           }
         });
+        btn.textContent = '⏹ Stopp';
+        btn.classList.add('playing');
       });
-    };
 
-    function stopAllAudio() {
-      clearInterval(progressTimer);
-      activeIndex = -1;
-      cards.forEach((card, i) => {
-        const p = players[i];
-        if (p && typeof p.pauseVideo === 'function') {
-          p.pauseVideo();
-        }
-        card.querySelector('.player-wrap').classList.remove('active');
-        const btn = card.querySelector('.play-btn');
-        if (!btn.disabled) {
-          btn.textContent = '▶ Abspielen';
-        }
+      player.addEventListener('pause', () => {
+        btn.textContent = '▶ Abspielen';
         btn.classList.remove('playing');
       });
-    }
 
-    function togglePlay(btn) {
-      const card = btn.closest('.card');
-      const index = cards.indexOf(card);
-      const player = players[index];
-      const isPlaying = btn.classList.contains('playing');
+      player.addEventListener('ended', () => {
+        player.currentTime = 0;
+        btn.textContent = '▶ Abspielen';
+        btn.classList.remove('playing');
+      });
 
-      stopAllAudio();
-      if (isPlaying || !player || typeof player.playVideo !== 'function') return;
-
-      const endSec = parseInt(card.dataset.end, 10);
-      activeIndex = index;
-      btn.textContent = '⏹ Stopp';
-      btn.classList.add('playing');
-      card.querySelector('.player-wrap').classList.add('active');
-
-      player.seekTo(0, true);
-      player.unMute();
-      player.playVideo();
-
-      progressTimer = setInterval(() => {
-        if (activeIndex !== index) return;
-        const current = player.getCurrentTime();
-        if (current >= endSec) {
-          stopAllAudio();
+      try {
+        const saved = await loadTrack(card.dataset.slot);
+        if (saved && saved.blob) {
+          applyTrackToCard(card, saved.blob, saved.name, 'Gespeichert');
         }
-      }, 250);
-    }
+      } catch (e) {}
+    });
 
-    function toggle(btn) {
-      btn.closest('.card').classList.toggle('open');
-    }
-
-    function setAll(open) {
-      cards.forEach(c => c.classList.toggle('open', open));
-    }
-
-    function resetQuiz() {
-      stopAllAudio();
-      setAll(false);
-    }
-  </script>
-</body>
-</html>
+    async function pickFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const card = input.closest('.card');
+      applyTrackToCard(card, file, file.name, 'Gespeichert');
+      try {
+        await saveTrack(card.dataset.slot, file);
+      } catch (e) {
+        const status = card.querySelector('.status');
