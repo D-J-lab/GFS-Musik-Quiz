@@ -68,6 +68,7 @@
       background: #e05a47;
       color: #ffffff;
     }
+    /* Klicks auf den Player werden blockiert, damit kein Werbe-Tab aufgeht */
     .player-wrap {
       margin-top: 12px;
       overflow: hidden;
@@ -79,7 +80,7 @@
     .player-wrap.active {
       height: 150px;
       opacity: 1;
-      pointer-events: auto;
+      pointer-events: none;
     }
     .answer {
       display: none;
@@ -158,7 +159,7 @@
         <div class="time">3 · bis ~35 s</div>
         <div class="song-title">So What – Miles Davis</div>
         <div class="controls">
-          <button class="play-btn" disabled onclick="togglePlay(this)">▶ Abspielen</button>
+          <button class="play-btn" disabled onclick="togglePlay(this)">Lädt…</button>
           <button class="sec" onclick="toggle(this)">Auflösen</button>
         </div>
         <div class="player-wrap"><div class="yt-slot" id="yt-2"></div></div>
@@ -199,7 +200,7 @@
   </div>
 
   <p class="hint">
-    Hinweis: Kurz warten, bis aus „Lädt…“ der Button „▶ Abspielen“ wird – dann startet der Ton mit einem Klick. Bei lokalem Öffnen (file://) verlangt YouTube teilweise einen lokalen Webserver (z. B. VS Code Live Server).
+    Hinweis: Der Player ist gegen versehentliche Klicks gesperrt – gestartet und gestoppt wird nur über den Button. Wenn YouTube selbst vor dem Song einen Werbeclip einspielt, lässt sich das nur mit eigenen MP3-Dateien im selben Ordner komplett vermeiden.
   </p>
 
   <script>
