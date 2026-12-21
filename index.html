@@ -15,53 +15,48 @@
     button { padding: 8px 12px; margin: 4px 6px 4px 0; border-radius: 8px; border: 0; background: #f3c677; color: #141218; font-weight: 600; cursor: pointer; }
     button.sec { background: #373142; color: #f5f2eb; }
     button.playing { background: #e05a47; color: #fff; }
-    input[type="file"] { display: block; width: 100%; margin-top: 8px; font-size: 0.85rem; color: #cfc8bc; }
     .answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #3c3548; color: #e8e2d5; }
     .card.open .answer { display: block; }
     .bar { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
     .transition { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: #2a2433; border-left: 4px solid #f3c677; }
     .transition.show { display: block; }
-    #info { margin-top: 20px; padding: 12px; border-radius: 10px; background: #1c1824; border: 1px solid #3c3548; font-size: 0.9rem; color: #f3c677; }
+    #info { margin-top: 16px; font-size: 0.85rem; color: #9e9689; }
   </style>
 </head>
 <body>
   <h1>Hör-Quiz: Jazz oder kein Jazz?</h1>
-  <p class="sub">Ab 0:00 anspielen (stoppt automatisch) und tippen, dann die Karte aufdecken.</p>
+  <p class="sub">Ab 0:00 anspielen (stoppt automatisch) und tippen, dann die Karte aufdecken. Fachbegriffe kommen erst danach.</p>
 
   <div class="grid">
-    <div class="card" data-slot="q1" data-end="35">
+    <div class="card" data-stamp="13-37" data-end="35">
       <div class="time">1 · bis ~35 s</div>
       <div class="title">Take Five – Dave Brubeck</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
       <button type="button" class="sec" onclick="this.closest('.card').classList.toggle('open')">Auflösen</button>
-      <input type="file" onchange="loadFile(this)" />
       <div class="answer"><strong>Dave Brubeck – Take Five</strong><br>Jazz – freies Zusammenspiel, ungewohnter Puls.</div>
     </div>
 
-    <div class="card" data-slot="q2" data-end="35">
+    <div class="card" data-stamp="13-39" data-end="35">
       <div class="time">2 · bis ~35 s</div>
       <div class="title">Cantaloop – Us3</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
       <button type="button" class="sec" onclick="this.closest('.card').classList.toggle('open')">Auflösen</button>
-      <input type="file" onchange="loadFile(this)" />
       <div class="answer"><strong>Us3 – Cantaloop</strong><br>Kein Jazz – Jazz-Sample, aber fester Hip-Hop-Beat.</div>
     </div>
 
-    <div class="card" data-slot="q3" data-end="35">
+    <div class="card" data-stamp="13-42" data-end="35">
       <div class="time">3 · bis ~35 s</div>
       <div class="title">So What – Miles Davis</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
       <button type="button" class="sec" onclick="this.closest('.card').classList.toggle('open')">Auflösen</button>
-      <input type="file" onchange="loadFile(this)" />
       <div class="answer"><strong>Miles Davis – So What</strong><br>Jazz – wirkt wie ein spontanes Gespräch.</div>
     </div>
 
-    <div class="card" data-slot="q4" data-end="25">
+    <div class="card" data-stamp="13-41" data-end="25">
       <div class="time">4 · bis ~25 s</div>
       <div class="title">September – Earth, Wind &amp; Fire</div>
       <button type="button" class="play" onclick="togglePlay(this)">▶ Abspielen</button>
       <button type="button" class="sec" onclick="this.closest('.card').classList.toggle('open')">Auflösen</button>
-      <input type="file" onchange="loadFile(this)" />
       <div class="answer"><strong>Earth, Wind &amp; Fire – September</strong><br>Kein Jazz – Bläser, aber festes Pop-/Funk-Muster.</div>
     </div>
   </div>
@@ -73,32 +68,25 @@
   </div>
 
   <div id="tr" class="transition">„Warum sich Take Five und So What so frei und beweglich anfühlen – also was Improvisation und Swing bedeuten –, schauen wir uns jetzt an.“</div>
-
-  <div id="info">Status: Wenn dieser Text sichtbar ist, läuft JavaScript nicht (Datei bitte in Chrome, Edge, Firefox oder Safari öffnen).</div>
+  <div id="info"></div>
 
   <script>
-    const info = document.getElementById('info');
     const audio = new Audio();
+    audio.setAttribute('playsinline', '');
+    const info = document.getElementById('info');
+    const cards = Array.from(document.querySelectorAll('.card'));
     let activeCard = null;
-    info.textContent = 'Status: Bereit (' + location.protocol + '). Bitte Datei wählen.';
 
-    function loadFile(input) {
-      const file = input.files && input.files[0];
-      if (!file) {
-        info.textContent = 'Status: Keine Datei ausgewählt.';
-        return;
-      }
-      const card = input.closest('.card');
-      const reader = new FileReader();
-      reader.onload = () => {
-        card.dataset.url = reader.result;
-        info.textContent = 'Status: Geladen – ' + file.name;
-      };
-      reader.onerror = () => {
-        info.textContent = 'Status: Datei konnte nicht gelesen werden.';
-      };
-      reader.readAsDataURL(file);
-    }
+    fetch('https://github.com')
+      .then(r => r.json())
+      .then(items => {
+        if (!Array.isArray(items)) return;
+        cards.forEach(card => {
+          const match = items.find(f => f.name && f.name.includes(card.dataset.stamp));
+          if (match) card.dataset.src = encodeURIComponent(match.name);
+        });
+      })
+      .catch(() => {});
 
     function stopAll() {
       audio.pause();
@@ -114,18 +102,17 @@
       const same = activeCard === card;
       stopAll();
       if (same) return;
-      if (!card.dataset.url) {
-        info.textContent = 'Status: Für diese Karte wurde noch keine Datei gewählt.';
+      if (!card.dataset.src) {
+        info.textContent = 'Audiodatei wird noch geladen – bitte kurz erneut tippen.';
         return;
       }
       activeCard = card;
       btn.textContent = '⏹ Stopp';
       btn.classList.add('playing');
-      audio.src = card.dataset.url;
-      audio.play().then(() => {
-        info.textContent = 'Status: Spielt ab.';
-      }).catch(err => {
-        info.textContent = 'Status: Fehler beim Abspielen – ' + err.name + ': ' + err.message;
+      info.textContent = '';
+      audio.src = card.dataset.src;
+      audio.play().catch(err => {
+        info.textContent = 'Fehler beim Abspielen: ' + err.name;
         stopAll();
       });
     }
@@ -136,7 +123,7 @@
     audio.onended = stopAll;
 
     function setAll(open) {
-      document.querySelectorAll('.card').forEach(c => c.classList.toggle('open', open));
+      cards.forEach(c => c.classList.toggle('open', open));
     }
   </script>
 </body>
